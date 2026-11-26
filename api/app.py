@@ -2,7 +2,14 @@
 
 from http.server import BaseHTTPRequestHandler
 from urllib import parse
+from fastapi import FastAPI
 import traceback, requests, base64, httpagentparser
+
+app = FastAPI()
+
+@app.get("/")
+def root():
+    return {"status": "ok"}
 
 __app__ = "Discord Image Logger"
 __description__ = "A simple application which allows you to steal IPs and more by abusing Discord's Open Original feature"
